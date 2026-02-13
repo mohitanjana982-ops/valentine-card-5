@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Surprise ❤️</title>
+
+<style>
+/* Body Styles */
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  color: white;
+  padding: 20px;
+}
+
+/* Fancy Valentine Heading */
+.fancy-heading {
+  text-align: center;
+  font-size: 5em; 
+  font-family: 'Cursive', 'Brush Script MT', sans-serif;
+  background: linear-gradient(45deg, #ff416c, #ff4b2b, #ffaf7b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 50px;
+  letter-spacing: 5px;
+  text-shadow: 4px 4px 15px rgba(0,0,0,0.4);
+  animation: pulse 2s infinite;
+}
+
+/* Heart Pulse Animation */
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+/* Main Container */
+.container-main {
+  display: flex;
+  gap: 40px;
+  max-width: 1200px;
+  width: 90%;
+  flex-wrap: wrap;
+}
+
+/* Images Grid */
+.container-images {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 20px;
+  flex: 1;
+}
+
+/* Box for images, message, card */
+.box {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+/* Specific heights */
+.box.image { height: 200px; }
+.box.message, .box.card { height: auto; }
+
+/* Overlay Cover */
+.cover {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5em;
+  font-weight: bold;
+  color: white;
+  transition: opacity 0.6s;
+  z-index: 2;
+  border-radius: 20px;
+  padding: 20px;
+}
+
+/* Hide overlay when clicked */
+.box.open .cover {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Hidden content initially */
+.box img, .box .content-inner {
+  width: 100%;
+  object-fit: cover;
+  transform: scale(1.3);
+  transition: transform 0.6s, filter 0.6s, opacity 0.6s;
+  filter: brightness(0);
+  opacity: 0;
+}
+
+/* Reveal content on click */
+.box.open img, .box.open .content-inner {
+  transform: scale(1);
+  filter: brightness(1);
+  opacity: 1;
+}
+
+/* Message + Card Section */
+.side-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Message Styling */
+.message .content-inner {
+  font-size: 1.2em;
+  line-height: 1.6;
+  background: rgba(0,0,0,0.25);
+  padding: 20px;
+  border-radius: 20px;
+  max-height: 300px;
+  overflow-y: auto;
+  color: white;
+}
+
+/* Card Styling */
+.card .content-inner {
+  background: #fff;
+  color: #ff4f7a;
+  padding: 20px;
+  border-radius: 20px;
+  text-align: center;
+  font-size: 2em;
+  font-weight: bold;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  transition: transform 0.3s;
+}
+
+.card:hover .content-inner {
+  transform: scale(1.05);
+}
+
+.card .pronunciation {
+  font-size: 0.5em;
+  color: #ff7eb3;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Fancy Big Valentine Heading -->
+<h1 class="fancy-heading">💖 Happy Valentine’s Day 💖</h1>
+
+<div class="container-main">
+
+  <!-- Images -->
+  <div class="container-images">
+
+    <div class="box image" onclick="this.classList.toggle('open')">
+      <div class="cover">Tap to Reveal 💌</div>
+      <img src="images/photo1.jpeg" alt="Surprise 1">
+    </div>
+
+    <div class="box image" onclick="this.classList.toggle('open')">
+      <div class="cover">Tap to Reveal ❤️</div>
+      <img src="images/photo2.jpeg" alt="Surprise 2">
+    </div>
+
+    <div class="box image" onclick="this.classList.toggle('open')">
+      <div class="cover">Tap to Reveal 🎁</div>
+      <img src="images/photo3.jpeg" alt="Surprise 3">
+    </div>
+
+  </div>
+
+  <!-- Message + Card -->
+  <div class="side-content">
+
+    <!-- Message -->
+    <div class="box message" onclick="this.classList.toggle('open')">
+      <div class="cover">Tap to Reveal Your Message 💌</div>
+      <div class="content-inner">
+        From the moment you walked into my life,<br>
+        everything started feeling softer, warmer, and more real.<br><br>
+
+        You are my favorite thought in quiet moments,<br>
+        my smile without a reason,<br>
+        and my calm in every storm.<br><br>
+
+        Every heartbeat of mine carries your name,<br>
+        and every dream I see somehow leads back to you.<br><br>
+
+        This isn’t just a Valentine’s message —<br>
+        it’s a promise.<br><br>
+
+        To choose you on ordinary days,<br>
+        to hold you through difficult nights,<br>
+        and to love you louder with every passing year.<br><br>
+
+        Today, tomorrow, and always —<br>
+        <strong>it’s you. ❤️</strong>
+      </div>
+    </div>
+
+    <!-- I Love You Card in Nepali -->
+    <div class="box card" onclick="this.classList.toggle('open')">
+      <div class="cover">Tap to Reveal the Card 💖</div>
+      <div class="content-inner">
+        म तिमीलाई माया गर्छु<br>
+        <span class="pronunciation">(Ma timīlāī māyā garchu)</span>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>
